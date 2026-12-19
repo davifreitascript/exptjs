@@ -1,0 +1,24 @@
+:root {
+  color-scheme: dark;
+  --canvas: light-dark(#fff, #080808);
+  --surface: light-dark(#f7f7f8, #111);
+  --ink: light-dark(#111, #fafafa);
+  --muted: light-dark(#62626b, #a1a1aa);
+  --line: light-dark(#e4e4e7, #292929);
+  --accent: light-dark(#b43b00, #ff7226);
+  --brand: light-dark(#e54a00, #ff5c00);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="system"] { color-scheme: light dark; }
+
+@theme inline {
+  --font-sans: "Geist Variable", sans-serif;
+  --font-mono: "Geist Mono Variable", monospace;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-brand: var(--brand);
+}

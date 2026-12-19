@@ -1,0 +1,46 @@
+A component bundles markup and behavior. Use one component per book so readers can mark each entry independently.
+
+## Accept props
+
+```jsx
+export default function Book({ title }) {
+  return <article><h2>{title}</h2></article>
+}
+```
+
+Props carry data from the parent. Treat the title as read-only.
+
+## Keep local state
+
+```jsx
+import { signal } from 'expt'
+
+export default function Book({ title }) {
+  const read = signal(false)
+  return (
+    <button aria-pressed={read()}
+      onClick={() => read.set(!read())}>
+      {title} · {read() ? 'Read' : 'Unread'}
+    </button>
+  )
+}
+```
+
+The button exposes its current state to assistive technology. Selecting it twice restores the original label.
+
+## Compose a page
+
+```jsx
+import Book from '../components/Book.expt'
+
+export default function Library() {
+  return <main>
+    <Book title="The Odyssey" />
+    <Book title="The Time Machine" />
+  </main>
+}
+```
+
+## Share state deliberately
+
+For a total count across all books, move the read flags into the parent and pass each book its current status and a callback.

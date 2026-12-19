@@ -1,0 +1,33 @@
+.project { width: min(90%, 1100px); margin:0 auto; padding:clamp(3rem,7vw,7rem) 0; }
+.project.narrow {max-width:710px}
+.project h1 {font-size:clamp(2.5rem,6vw,5rem);line-height:1.04;letter-spacing:-.06em;font-weight:700;margin:1rem 0}
+.project h2 {font-size:clamp(1.4rem,2.5vw,2rem);font-weight:620;letter-spacing:-.04em;line-height:1.15;margin:.65rem 0}
+.project p {color:var(--muted);line-height:1.75}
+.project .lead {font-size:1.2rem;max-width:56ch;margin-bottom:3rem}
+.project .eyebrow {font:500 .75rem 'Geist Mono Variable',monospace;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.narrow section {margin:2.5rem 0}
+.narrow section p {font-size:1.1rem;color:color-mix(in srgb,var(--ink) 80%,var(--muted))}
+.story,.release {display:grid;align-items:center;gap:2rem;grid-template-columns:26% 1fr auto;padding:2rem 0;border-top:1px solid var(--line)}
+.release {align-items:start;grid-template-columns:26% 1fr}
+.release h2 {margin-top:0}
+.story:hover h2 {color:var(--accent)}
+.print {display:grid;place-items:center;height:155px;border-radius:1rem;overflow:hidden;background:repeating-radial-gradient(ellipse at 50% 110%,#351400 0 7px,#ff6900 8px 9px,#160b06 10px 16px);color:white;font:bold 5rem monospace}
+.art1 {background:repeating-linear-gradient(125deg,#101010 0 14px,#454545 15px 16px);color:#ff7723}
+.art2 {background:linear-gradient(35deg,#fb5600 45%,#ff9226 45%);color:#16100b}
+.forward {display:inline-flex;align-items:center;gap:.6rem;margin-top:1.4rem;color:var(--accent);font-weight:550}
+.forward:hover {text-decoration:underline}
+.demo {border-radius:1rem;overflow:hidden;border:1px solid var(--line)}
+.sample {display:grid;place-items:center;background:var(--surface);min-height:230px;accent-color:var(--brand)}
+.sample>div {width:min(85%,215px)}
+.sample button {border:1px solid var(--line);border-radius:.55rem;background:var(--canvas);padding:.5rem;min-width:36px}
+.sample button:hover {border-color:var(--brand)}
+.sample output {display:block;font-size:.9rem;margin-top:1rem;color:var(--muted)}
+.lost {display:flex;justify-content:center;align-items:center;font-size:clamp(5rem,22vw,14rem);font-weight:800;line-height:1}
+.lost span {font-size:.72em}
+@media(prefers-reduced-motion:no-preference){
+ .lost span {animation:glitch 3s 2}
+ .story .print span {transition:transform .4s}
+ .story:hover .print span {transform:scale(1.09) rotate(-5deg)}
+}
+@keyframes glitch {0%,12%,100%{transform:none} 4%{transform:translateX(-5%) skew(-12deg)} 8%{transform:translateX(5%) skew(8deg)}}
+@media(max-width:650px){.story,.release{grid-template-columns:1fr;gap:1rem}.story>svg{display:none}}

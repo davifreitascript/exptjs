@@ -1,0 +1,25 @@
+Keep project settings in `expt.config.js` at the root of the reading list.
+
+## Define a project
+
+```js
+import { defineConfig } from 'expt'
+
+export default defineConfig({
+  pages: 'pages',
+  base: '/library/',
+  build: { outDir: 'dist' }
+})
+```
+
+## Set the public path
+
+Use `/` for a site served at the domain root. Use `/library/` for a project hosted in a subdirectory. The base is applied once, so route definitions stay independent of deployment.
+
+## Choose the output folder
+
+The build writes generated files into `build.outDir`. Keep this directory separate from the source pages so a clean build preserves your work.
+
+## Check asset URLs
+
+With the base above, a cover stored at `covers/book.webp` resolves to `/library/covers/book.webp`. A missing prefix is a common reason for images to disappear after deployment.

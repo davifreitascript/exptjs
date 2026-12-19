@@ -1,0 +1,38 @@
+ExptJS is a fictional frontend framework. This guide follows a small reading list from its first component to a static build.
+
+## The mental model
+
+A page is a function that returns markup. A signal holds a value that can change. When a view reads a signal, it subscribes to that value.
+
+## Your first page
+
+Imagine a file called `pages/index.expt`. The router would serve it at the root of your site.
+
+```jsx
+export default function Library() {
+  return <h1>Reading list</h1>
+}
+```
+
+The filename supplies the URL. The default export supplies the content.
+
+## Add a little state
+
+Create a signal inside the component so that each copy starts with its own count.
+
+```jsx
+import { signal } from 'expt'
+
+export default function Library() {
+  const books = signal(0)
+  return (
+    <button onClick={() => books.set(books() + 1)}>
+      Books read: {books()}
+    </button>
+  )
+}
+```
+
+## Where to go next
+
+Installation sketches the project layout. Skip ahead to Components if you want to see how a parent passes a book title to a child.

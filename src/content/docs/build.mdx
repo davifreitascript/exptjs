@@ -1,0 +1,31 @@
+The static compiler would generate one HTML document for every known URL.
+
+## Enumerate dynamic paths
+
+A static build needs a list of books before it can generate the detail pages. Export the paths from the dynamic route file.
+
+```js
+export function paths() {
+  return [
+    { slug: 'odyssey' },
+    { slug: 'time-machine' }
+  ]
+}
+```
+
+## Generate the site
+
+<PackageManager task="build" />
+
+The compiler combines static pages and the entries from `paths()`. Two matching entries for the same URL produce a conflict.
+
+## Inspect the output
+
+Look for `dist/index.html` and `dist/books/odyssey/index.html`. Each route should open directly, including after a refresh.
+
+## Deployment checklist
+
+- Publish only the generated output directory.
+- Match the public base to the hosting path.
+- Open a nested book URL in a fresh tab.
+- Check an unknown URL to verify the fallback page.

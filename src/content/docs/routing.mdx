@@ -1,0 +1,31 @@
+The router maps filenames to paths relative to the configured base.
+
+## Static pages
+
+The file `pages/index.expt` maps to `/`. A second file, `pages/books/index.expt`, maps to `/books/`.
+
+## Dynamic segments
+
+A bracketed name captures one path segment. For example, `pages/books/[slug].expt` receives the value `odyssey` for the path `/books/odyssey/`.
+
+```jsx
+export default function BookPage({ params }) {
+  return <h1>Book: {params.slug}</h1>
+}
+```
+
+## Link to a book
+
+```jsx
+import { Link } from 'expt'
+
+export default function Shelf() {
+  return <Link to="/books/odyssey/">The Odyssey</Link>
+}
+```
+
+The link adds the configured base automatically. With a base of `/library/`, the final URL is `/library/books/odyssey/`.
+
+## Missing pages
+
+Use `pages/404.expt` for unmatched paths. Include a link back to the shelf so readers can recover from an outdated bookmark.

@@ -1,0 +1,38 @@
+.chart-fill {
+  transform-origin: left;
+  transform: scaleX(var(--fraction));
+}
+@keyframes page-in {
+  from { opacity: .25; translate: 0 8px; }
+}
+@keyframes draw-bar {
+  from { transform: scaleX(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #content { animation: page-in 300ms ease-out; }
+  .sections section.arrived:not(:has(.feature)), .sections section.arrived:has(.feature) > :is(.label,h2) { animation: enter 520ms cubic-bezier(.2,.75,.25,1); }
+  .feature.arrived { animation: enter 480ms cubic-bezier(.2,.75,.25,1) backwards; }
+  .feature:nth-child(even) { animation-delay: 85ms; }
+  .feature:nth-child(3) { animation-delay: 130ms; }
+  .chart-fill { transition: transform 500ms cubic-bezier(.2,.75,.25,1); }
+  .chart-fill.arrived { animation: draw-bar 650ms ease-out backwards; }
+  .feature { transition: border-color 220ms ease; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .feature { position: relative; }
+  .feature::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    background: radial-gradient(240px circle at var(--px,50%) var(--py,50%), color-mix(in srgb,var(--brand) 14%,transparent),transparent);
+    transition: opacity 220ms;
+  }
+  .feature:hover::after { opacity: 1; }
+  .home a {
+    transition: translate 230ms cubic-bezier(.2,.8,.25,1), background-color 200ms;
+  }
+  .home a:hover:not(:focus-visible) { translate: var(--px,0px) var(--py,0px); }
+}

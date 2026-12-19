@@ -1,0 +1,41 @@
+This reference documents the proposed ExptJS interface. Examples describe a fictional runtime.
+
+## signal
+
+`signal(initial)` returns a callable value with a setter. Calling it reads the latest value. The setter replaces the previous value.
+
+```js
+const total = signal(2)
+total.set(total() + 1)
+// total() returns 3
+```
+
+## defineConfig
+
+`defineConfig(options)` describes the project root, URL prefix and build output. Omitted fields use their defaults.
+
+```js
+defineConfig({
+  pages: 'pages',
+  base: '/',
+  build: { outDir: 'dist' }
+})
+```
+
+## Link
+
+The `to` prop accepts an internal path. The router prepends the public base. Use a standard anchor for external destinations.
+
+```jsx
+<Link to="/books/">Browse books</Link>
+```
+
+## paths
+
+A dynamic route exports `paths()` to enumerate its static pages. Each object must include a string for every named segment.
+
+```js
+export function paths() {
+  return [{ slug: 'odyssey' }]
+}
+```

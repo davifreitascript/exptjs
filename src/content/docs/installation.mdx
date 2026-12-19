@@ -1,0 +1,29 @@
+This walkthrough illustrates an imagined starter project. ExptJS has no official installer. The commands below are comments for display only.
+
+## Choose a package manager
+
+The selector remembers your preference for the build guide too.
+
+<PackageManager />
+
+## Project structure
+
+The starter would include an entry page, a folder for shared components and a configuration file.
+
+```js
+// reading-list/
+ // pages/index.expt       Home page
+ // components/Book.expt   Reusable view
+ // expt.config.js         Project settings
+ // package.json           Development scripts
+```
+
+## Development server
+
+<PackageManager task="dev" />
+
+The imagined server watches files under `pages` and `components`. Editing a title updates the preview. Changing the project root requires a restart.
+
+## Verify the entry page
+
+Open the root URL in the preview. If the reading list is missing, check that `pages/index.expt` has a default export and that the configured pages directory matches the folder name.
